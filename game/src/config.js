@@ -1,0 +1,318 @@
+// Core balance, world dimensions, item catalog, tool tiers, structures, recipes, and creature archetypes.
+
+export const WORLD_WIDTH = 2600;
+export const WORLD_HEIGHT = 2600;
+export const CAMP_X = 1300;
+export const CAMP_Y = 1300;
+export const STEP = 1 / 60;
+
+export const DAY_DURATION = 110; // Full day-night cycle in seconds
+export const START_TIME_OF_DAY = 0.14; // Bright morning start
+
+export const PHASE_BANDS = [
+  { name: 'DAWN', start: 0.0, end: 0.12 },
+  { name: 'MORNING', start: 0.12, end: 0.42 },
+  { name: 'AFTERNOON', start: 0.42, end: 0.66 },
+  { name: 'DUSK', start: 0.66, end: 0.78 },
+  { name: 'NIGHT', start: 0.78, end: 1.0 },
+];
+
+export const PLAYER_CFG = {
+  radius: 17,
+  speed: 208,
+  sprintMult: 1.44,
+  dashSpeed: 640,
+  dashDuration: 0.16,
+  dashCooldown: 0.85,
+  dashStamina: 22,
+  maxHealth: 100,
+  maxHunger: 100,
+  maxWarmth: 100,
+  maxStamina: 100,
+  hungerDecay: 0.56,
+  staminaRegen: 27,
+  sprintStamina: 17,
+};
+
+export const ITEM_ORDER = ['timber', 'flint', 'reeds', 'berries', 'meat', 'feast', 'salve', 'torch'];
+
+export const ITEMS = {
+  timber: {
+    id: 'timber',
+    name: 'Timber',
+    short: 'Timber',
+    kind: 'material',
+    stackMax: 40,
+    hint: 'Builds camp walls, tools & fuels Hearthfire',
+  },
+  flint: {
+    id: 'flint',
+    name: 'Flint',
+    short: 'Flint',
+    kind: 'material',
+    stackMax: 40,
+    hint: 'Sparks Hearthfire, Braziers & sharp weapons',
+  },
+  reeds: {
+    id: 'reeds',
+    name: 'Golden Reeds',
+    short: 'Reeds',
+    kind: 'material',
+    stackMax: 40,
+    hint: 'Weaves Shelters, Snares, Torches & Salves',
+  },
+  berries: {
+    id: 'berries',
+    name: 'Thornberries',
+    short: 'Berries',
+    kind: 'food',
+    stackMax: 24,
+    hungerGain: 15,
+    healthGain: 4,
+    warmthGain: 2,
+    hint: 'Eat raw (+15 Hunger) or cook into Roast Feast',
+  },
+  meat: {
+    id: 'meat',
+    name: 'Raw Haunch',
+    short: 'Meat',
+    kind: 'food',
+    stackMax: 16,
+    hungerGain: 14,
+    healthGain: -4,
+    warmthGain: 0,
+    hint: 'Better roasted at Hearthfire with Berries',
+  },
+  feast: {
+    id: 'feast',
+    name: 'Roast Feast',
+    short: 'Feast',
+    kind: 'food',
+    stackMax: 12,
+    hungerGain: 44,
+    healthGain: 18,
+    warmthGain: 18,
+    hint: 'Hearty cooked meal: +44 Hunger, +18 HP & Warmth',
+  },
+  salve: {
+    id: 'salve',
+    name: 'Moss Salve',
+    short: 'Salve',
+    kind: 'heal',
+    stackMax: 10,
+    hungerGain: 0,
+    healthGain: 38,
+    warmthGain: 8,
+    hint: 'Restores +38 HP immediately',
+  },
+  torch: {
+    id: 'torch',
+    name: 'Resin Torch',
+    short: 'Torch',
+    kind: 'gear',
+    stackMax: 6,
+    hint: 'Toggle personal firelight & ward off night chill',
+  },
+};
+
+export const TOOLS = {
+  hatchet: {
+    id: 'hatchet',
+    name: 'Iron Hatchet',
+    short: 'Hatchet',
+    damage: 18,
+    gatherPower: 1,
+    range: 68,
+    arc: 1.45,
+    cooldown: 0.34,
+  },
+  stoneAxe: {
+    id: 'stoneAxe',
+    name: 'Stone Axe',
+    short: 'Axe',
+    damage: 25,
+    gatherPower: 2,
+    range: 74,
+    arc: 1.55,
+    cooldown: 0.31,
+  },
+  flintSpear: {
+    id: 'flintSpear',
+    name: 'Flint Spear',
+    short: 'Spear',
+    damage: 34,
+    gatherPower: 1,
+    range: 92,
+    arc: 1.05,
+    cooldown: 0.29,
+  },
+};
+
+export const STRUCTURES = {
+  hearth: {
+    kind: 'hearth',
+    name: 'Hearthfire',
+    short: 'Hearth',
+    cost: { timber: 3, flint: 2 },
+    radius: 24,
+    maxHp: 200,
+    lightRadius: 275,
+    warmthBonus: 22,
+    solid: true,
+    desc: 'Warmth, safe light & Roast cooking',
+  },
+  palisade: {
+    kind: 'palisade',
+    name: 'Palisade',
+    short: 'Wall',
+    cost: { timber: 3 },
+    radius: 22,
+    maxHp: 165,
+    lightRadius: 0,
+    warmthBonus: 0,
+    solid: true,
+    desc: 'Sturdy timber wall that blocks beasts',
+  },
+  brazier: {
+    kind: 'brazier',
+    name: 'Lantern Brazier',
+    short: 'Brazier',
+    cost: { timber: 2, flint: 2 },
+    radius: 16,
+    maxHp: 110,
+    lightRadius: 200,
+    warmthBonus: 10,
+    solid: true,
+    desc: 'Perimeter firelight that slows predators',
+  },
+  snare: {
+    kind: 'snare',
+    name: 'Spike Snare',
+    short: 'Snare',
+    cost: { timber: 2, reeds: 2 },
+    radius: 21,
+    maxHp: 75,
+    lightRadius: 0,
+    warmthBonus: 0,
+    solid: false,
+    desc: 'Roots & wounds advancing threats',
+  },
+  shelter: {
+    kind: 'shelter',
+    name: 'Reed Shelter',
+    short: 'Shelter',
+    cost: { timber: 4, reeds: 4 },
+    radius: 28,
+    maxHp: 180,
+    shelterRadius: 120,
+    lightRadius: 0,
+    warmthBonus: 12,
+    solid: true,
+    desc: 'Thatched refuge shielding rain & chill',
+  },
+};
+
+export const BUILD_ORDER = ['hearth', 'palisade', 'brazier', 'snare', 'shelter'];
+
+export const RECIPES = [
+  {
+    id: 'roast',
+    name: 'Roast Feast',
+    short: 'Roast',
+    needsHearth: true,
+    cost: { meat: 1, berries: 1 },
+    out: { id: 'feast', count: 1 },
+    desc: '+44 Hunger, +18 HP, +18 Warmth',
+  },
+  {
+    id: 'salve',
+    name: 'Moss Salve',
+    short: 'Salve',
+    needsHearth: false,
+    cost: { berries: 2, reeds: 2 },
+    out: { id: 'salve', count: 1 },
+    desc: 'Spend berries & reeds for +38 HP',
+  },
+  {
+    id: 'torch',
+    name: 'Resin Torch',
+    short: 'Torch',
+    needsHearth: false,
+    cost: { timber: 1, reeds: 2 },
+    out: { id: 'torch', count: 1 },
+    desc: '65s personal night light & warmth',
+  },
+  {
+    id: 'flintSpear',
+    name: 'Flint Spear',
+    short: 'Spear',
+    needsHearth: false,
+    tool: 'flintSpear',
+    cost: { timber: 2, flint: 2 },
+    desc: 'Long reach (34 dmg) vs predators',
+  },
+  {
+    id: 'stoneAxe',
+    name: 'Stone Axe',
+    short: 'Axe',
+    needsHearth: false,
+    tool: 'stoneAxe',
+    cost: { timber: 2, flint: 2 },
+    desc: '2x harvest speed & 25 dmg cleave',
+  },
+];
+
+export const CREATURE_TYPES = {
+  boar: {
+    kind: 'boar',
+    name: 'Bramble Boar',
+    radius: 19,
+    maxHp: 56,
+    speed: 96,
+    chargeSpeed: 315,
+    damage: 14,
+    sightRange: 270,
+    telegraphTime: 0.56,
+    chargeTime: 0.44,
+    recoverTime: 0.8,
+    drops: [
+      { id: 'meat', count: 2 },
+      { id: 'berries', count: 1 },
+    ],
+  },
+  stalker: {
+    kind: 'stalker',
+    name: 'Dusk Stalker',
+    radius: 17,
+    maxHp: 64,
+    speed: 148,
+    lungeSpeed: 360,
+    damage: 17,
+    sightRange: 380,
+    telegraphTime: 0.46,
+    lungeTime: 0.34,
+    recoverTime: 0.68,
+    drops: [
+      { id: 'meat', count: 1 },
+      { id: 'reeds', count: 2 },
+    ],
+  },
+  strider: {
+    kind: 'strider',
+    name: 'Hollow Strider',
+    radius: 21,
+    maxHp: 112,
+    speed: 88,
+    lungeSpeed: 210,
+    damage: 24,
+    wallDamage: 26,
+    sightRange: 540,
+    telegraphTime: 0.65,
+    lungeTime: 0.28,
+    recoverTime: 0.9,
+    drops: [
+      { id: 'flint', count: 2 },
+      { id: 'meat', count: 2 },
+    ],
+  },
+};
